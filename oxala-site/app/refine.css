@@ -1,0 +1,517 @@
+/*
+ * Camada final da identidade Oxalá: um só ambiente de garrafeira em todo o site.
+ * Fundo verde-noite, madeira e dourado contido; a ementa é uma carta em papel marfim.
+ */
+:root {
+  --night: #120c08;
+  --night-soft: #1d140e;
+  --night-line: #cdb17b24;
+  --ivory: #f6f1e6;
+  --ivory-ink: #2a1e16;
+  --ivory-muted: #75695c;
+  --gold: #cdb17b;
+  --gold-bright: #e6cf9e;
+  --text-soft: #cfc3b2;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --section-space: clamp(72px, 9vw, 132px);
+}
+body {
+  background: var(--night);
+  color: #f3efe5;
+}
+::selection { background: #cdb17b55; color: #fff; }
+
+/* Títulos: Maison leve com remate itálico em Georgia, como na entrada. */
+.home-section h2,
+.catalog-intro h1 {
+  font-family: var(--font-maison), Arial, sans-serif;
+  font-weight: 300;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.home-section h2 em,
+.catalog-intro h1 em {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  color: var(--gold-bright);
+}
+.home-section .eyebrow,
+.catalog-page .catalog-intro .eyebrow {
+  color: #b9ab98;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.home-section .eyebrow > span { color: var(--gold); margin-right: 8px; }
+
+/* Botão em pílula, o mesmo da entrada, para todo o site. */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 56px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 999px;
+  color: #f6f2e9;
+  background: #1a110bd9;
+  border: 1px solid #dfc48b65;
+  font-size: 13px;
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+.pill-link > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.pill-link > span:first-child svg { width: 16px; height: 16px; color: var(--gold); }
+.pill-link-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5e8cf, #c4a66b);
+  color: #1f130b;
+}
+.pill-link-icon svg { width: 19px; height: 19px; transition: transform .25s; }
+.pill-link:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 30px #0005; }
+.pill-link:hover .pill-link-icon svg { transform: rotate(45deg); }
+.pill-link.is-gold { background: linear-gradient(135deg, #f1e2c4, #c4a66b); color: #1f130b; border-color: transparent; }
+.pill-link.is-gold > span:first-child svg { color: #1f130b; }
+.pill-link.is-gold .pill-link-icon { background: #1f130b; color: var(--gold-bright); }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  background: #120c08d9;
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid var(--night-line);
+}
+.desktop-nav a { position: relative; color: #ebe2d4; transition: color .2s; }
+.desktop-nav a:hover { color: var(--gold-bright); }
+.desktop-nav a[aria-current="page"] { color: var(--gold-bright); }
+.reservation-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f1e2c4, #c4a66b);
+  color: #1f130b;
+  font-size: 12px;
+  letter-spacing: .02em;
+  transition: transform .2s, box-shadow .2s;
+}
+.reservation-pill svg { width: 15px; height: 15px; }
+.reservation-pill:hover { transform: translateY(-1px); box-shadow: 0 8px 22px #c4a66b30; }
+.mobile-reservation {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  text-align: center;
+  background: linear-gradient(135deg, #f1e2c4, #c4a66b);
+  color: #1f130b !important;
+}
+
+/* ---------- Página inicial ---------- */
+.home-section { padding-block: var(--section-space); }
+.home-section h2 { font-size: clamp(34px, 3.6vw, 56px); margin-top: 22px; }
+.cellar-story { padding-bottom: 0; }
+.home-kitchen-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+.home-section-heading { position: sticky; top: calc(var(--site-header-height) + 40px); }
+.home-section-heading > p:not(.eyebrow) { margin: 22px 0 32px; max-width: 40ch; color: var(--text-soft); font-size: 15px; line-height: 1.85; }
+.course-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--night-line); }
+.course-list li { border-bottom: 1px solid var(--night-line); }
+.course-list a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 22px;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 8px;
+  transition: background .25s, padding .25s;
+}
+.course-list a:hover { background: linear-gradient(90deg, #cdb17b12, transparent 70%); padding-left: 16px; }
+.course-number { color: var(--gold); font-size: 11px; letter-spacing: .12em; }
+.course-copy { display: grid; gap: 6px; min-width: 0; }
+.course-name { font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.02em; color: #f6f2e9; }
+.course-preview { color: #a8998a; font-size: 12px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.course-count { color: #c9c3b2; font-size: 11px; letter-spacing: .06em; white-space: nowrap; }
+.course-arrow { width: 18px; height: 18px; color: var(--gold); transition: transform .25s; }
+.course-list a:hover .course-arrow { transform: rotate(45deg); }
+
+.home-gallery { padding-top: 0; }
+.home-gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; }
+.home-gallery-heading .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-bright); font-size: 13px; }
+.home-gallery-heading .text-link svg { width: 15px; height: 15px; }
+.home-gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr 1fr; gap: clamp(16px, 2vw, 28px); align-items: start; }
+.home-gallery-grid figure { margin: 0; }
+.home-gallery-grid figure:nth-child(2) { margin-top: clamp(40px, 6vw, 90px); }
+.home-gallery-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--night-soft);
+}
+.home-gallery-grid figure:nth-child(2) .home-gallery-photo { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); outline: 1px solid #cdb17b80; outline-offset: 6px; }
+.home-gallery-photo img { object-fit: cover; filter: saturate(.85) contrast(1.05); transition: transform .8s cubic-bezier(.2, .7, .3, 1); }
+.home-gallery-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #120c08aa, transparent 45%); }
+.home-gallery-grid figure:hover img { transform: scale(1.04); }
+.home-gallery-grid figcaption { padding-top: 16px; color: #b9ab98; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+.home-reserve { padding-top: 0; }
+.home-reserve-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: clamp(36px, 5vw, 72px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--night-line);
+  background:
+    radial-gradient(ellipse at 85% 120%, #b8894a40, transparent 60%),
+    linear-gradient(135deg, #2a1a10, #150e09);
+}
+.home-reserve-card::before {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -40px;
+  width: 360px;
+  height: 520px;
+  border: 1px solid #cdb17b30;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+.home-reserve-copy > p:not(.eyebrow) { margin-top: 20px; max-width: 42ch; color: var(--text-soft); font-size: 15px; line-height: 1.85; }
+.home-reserve-actions { position: relative; display: grid; gap: 14px; justify-items: stretch; }
+.home-reserve-actions .pill-link { width: 100%; }
+.home-reserve-line { display: flex; align-items: center; gap: 12px; padding: 6px 4px; color: #e2d7c6; font-size: 13px; transition: color .2s; }
+.home-reserve-line svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+.home-reserve-line:hover { color: var(--gold-bright); }
+
+/* ---------- Ementa e carta de vinhos: mesmo ambiente escuro ---------- */
+.catalog-page { background: var(--night); color: #f3efe5; }
+.catalog-page .catalog-intro { border-bottom: 1px solid var(--night-line); text-align: center; }
+.catalog-page .catalog-intro h1 { color: #f8f4e9; font-size: clamp(52px, 6vw, 88px); }
+.catalog-page .catalog-intro h1 .gold-period { color: var(--gold); }
+.catalog-page .catalog-intro > p:last-child { color: var(--text-soft); font-size: 15px; }
+
+.catalog-page .category-nav {
+  background: #120c08e6;
+  backdrop-filter: blur(16px);
+  border: 0;
+  border-bottom: 1px solid var(--night-line);
+  margin-top: 24px;
+}
+.catalog-page .category-nav > div { justify-content: center; gap: 6px; scrollbar-width: none; }
+.catalog-page .category-nav > div::-webkit-scrollbar { display: none; }
+.catalog-page .category-nav a { flex: 0 0 auto; border-radius: 999px; color: #d3c6b4; border: 1px solid transparent; padding-inline: 20px; }
+.catalog-page .category-nav a:hover { color: #fff; background: #ffffff0d; }
+.catalog-page .category-nav a[aria-current] { color: #1f130b; background: linear-gradient(135deg, #f1e2c4, #c4a66b); border-color: transparent; }
+
+/* A carta: papel marfim sobre a mesa escura. */
+.catalog-page .menu-sections {
+  max-width: 1000px;
+  padding: clamp(32px, 6vw, 76px) clamp(22px, 6vw, 84px) clamp(28px, 4vw, 52px);
+  border-radius: var(--radius-lg);
+  background: var(--ivory);
+  color: var(--ivory-ink);
+  box-shadow: 0 40px 80px #0007, inset 0 0 0 1px #cdb17b40, inset 0 0 0 10px var(--ivory), inset 0 0 0 11px #cdb17b55;
+}
+.catalog-page .menu-category { border-color: #d9d2c2; }
+.catalog-page .menu-category:last-of-type { border-bottom: 0; }
+.catalog-page .menu-category h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 46px); text-align: center; color: var(--ivory-ink); }
+.catalog-page .menu-category h2::after { content: ""; display: block; width: 46px; height: 1px; margin: 18px auto 0; background: var(--gold); }
+.catalog-page .category-note { text-align: center; color: var(--ivory-muted); }
+.catalog-page .dish-title-row :is(h3, h4) { color: var(--ivory-ink); }
+.catalog-page .dish-price { color: #8a6232; }
+.catalog-page .dish-leader { border-color: #c4b598; }
+.catalog-page .dish-content > p { color: var(--ivory-muted); }
+.catalog-page .menu-subcategory > h3 { color: #8a6232; text-align: center; }
+.catalog-page .menu-wine-link {
+  margin-top: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 18px 18px 18px 28px;
+  background: var(--night);
+  color: #f6f2e9;
+}
+.catalog-page .menu-wine-link svg { color: var(--gold); }
+.catalog-page .menu-wine-link:hover { background: #2a1a10; }
+.catalog-page .menu-legal { color: var(--ivory-muted); margin-inline: auto; text-align: center; }
+
+/* Carta de vinhos */
+.catalog-page .wine-search,
+.catalog-page .filter-trigger,
+.catalog-page .wine-view-toggle {
+  border: 1px solid #cdb17b33;
+  background: #ffffff08;
+  color: #f3efe5;
+  border-radius: 999px;
+}
+.catalog-page .wine-search input { color: #f3efe5; }
+.catalog-page .wine-search input::placeholder,
+.catalog-page .wine-search > svg { color: #a8998a; }
+.catalog-page .filter-trigger:hover { background: #ffffff12; }
+.catalog-page .filter-trigger > span { background: var(--gold); color: #1f130b; }
+.catalog-page .wine-view-toggle button { color: #d3c6b4; }
+.catalog-page .wine-view-toggle button[aria-pressed="true"] { background: linear-gradient(135deg, #f1e2c4, #c4a66b); color: #1f130b; }
+.catalog-page .wine-view-toggle button:not([aria-pressed="true"]):hover { color: #fff; background: #ffffff0d; }
+.catalog-page .wine-results { color: #a8998a; }
+.catalog-page .wine-results button { color: var(--gold-bright); }
+.catalog-page .wine-card { color: #f3efe5; }
+.catalog-page .wine-image { background: #24170e; box-shadow: 0 24px 50px #0006; }
+.catalog-page .wine-image::after { border-width: 1px; border-color: #cdb17bb0; }
+.catalog-page .wine-card-copy .eyebrow { color: var(--gold); }
+.catalog-page .wine-card-copy h2 { color: #f8f4e9; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.catalog-page .wine-card-meta { color: #a8998a; }
+.catalog-page .wine-card-meta strong { color: var(--gold-bright); }
+.catalog-page .wine-image img { mix-blend-mode: normal; object-fit: cover; }
+.catalog-page .wine-card:hover .wine-image img { transform: scale(1.05); }
+.catalog-page .wine-empty { color: var(--text-soft); }
+
+/* Diálogos continuam claros, como uma ficha de vinho. */
+.catalog-page :is(.wine-dialog, .filter-modal, [role="dialog"]) { color: var(--ivory-ink); }
+
+/* ---------- Rodapé ---------- */
+.site-footer { background: #0a0705; border-top: 1px solid var(--night-line); }
+.footer-main .wordmark > span { color: var(--gold-bright); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .home-kitchen-inner { grid-template-columns: 1fr; }
+  .home-section-heading { position: static; }
+  .home-reserve-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .reservation-pill { display: none; }
+  .home-section h2 { font-size: clamp(32px, 8.6vw, 42px); }
+  .course-list a { grid-template-columns: 32px minmax(0, 1fr) 18px; gap: 12px; padding: 22px 4px; }
+  .course-count { display: none; }
+  .home-gallery-heading { flex-direction: column; align-items: start; }
+  .home-gallery-grid { grid-template-columns: 1fr 1fr; }
+  .home-gallery-grid figure:nth-child(2) { margin-top: 36px; }
+  .home-gallery-grid figure:nth-child(3) { grid-column: 1 / -1; }
+  .home-gallery-grid figure:nth-child(3) .home-gallery-photo { aspect-ratio: 16 / 10; }
+  .home-reserve-card { padding: 30px 22px; border-radius: 22px; }
+  .home-reserve-card::before { display: none; }
+  .catalog-page .catalog-intro h1 { font-size: clamp(44px, 12vw, 58px); }
+  .catalog-page .category-nav > div { justify-content: flex-start; }
+  .catalog-page .menu-sections { border-radius: 20px; box-shadow: 0 24px 50px #0007, inset 0 0 0 1px #cdb17b40; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-link, .pill-link-icon svg, .course-list a, .course-arrow, .home-gallery-photo img, .reservation-pill { transition: none; }
+}
+
+/* ---------- Ementa nos tablets da sala (e responsiva) ----------
+ * Telemóvel e tablet vertical: índice em pílulas no topo.
+ * Tablet horizontal e desktop: índice fixo ao lado da carta.
+ * Ecrãs táteis: letra maior e alvos de toque generosos. */
+.catalog-page .category-nav a { gap: 10px; }
+.catalog-page .category-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ffffff12;
+  color: #b9ab98;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-page .category-nav a[aria-current] .category-count { background: #1f130b22; color: #1f130b; }
+.catalog-page .category-nav a,
+.catalog-page .menu-wine-link { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+@media (min-width: 1000px) {
+  .catalog-page #ementa .menu-layout {
+    display: grid;
+    grid-template-columns: clamp(210px, 21vw, 270px) minmax(0, 1fr);
+    gap: clamp(28px, 3.5vw, 56px);
+    align-items: start;
+    padding-top: 40px;
+  }
+  .catalog-page #ementa .category-nav {
+    top: calc(var(--site-header-height) + 24px);
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius-lg);
+    background: #ffffff06;
+    max-height: calc(100dvh - var(--site-header-height) - 48px);
+    overflow-y: auto;
+  }
+  .catalog-page #ementa .category-nav > div { flex-direction: column; overflow: visible; gap: 4px; }
+  .catalog-page #ementa .category-nav a {
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 0 14px 0 20px;
+    font-size: 17px;
+    font-family: Georgia, "Times New Roman", serif;
+    border-radius: 16px;
+  }
+  .catalog-page #ementa .menu-sections { margin: 0; max-width: none; }
+}
+
+@media (pointer: coarse) and (min-width: 600px) {
+  .catalog-page .category-nav a { min-height: 54px; font-size: 16px; padding-inline: 22px; }
+  .catalog-page .menu-dish { padding-block: 22px; }
+  .catalog-page .dish-title-row :is(h3, h4) { font-size: 20px; line-height: 1.4; }
+  .catalog-page .dish-price { font-size: 18px; }
+  .catalog-page .dish-content > p { font-size: 15px; line-height: 1.7; max-width: 100%; }
+  .catalog-page .category-note { font-size: 14px; }
+  .catalog-page .menu-subcategory > h3 { font-size: 12px; }
+  .catalog-page .dish-image { width: 108px; height: 108px; border-radius: 14px; }
+  .catalog-page .menu-category h2 { font-size: clamp(38px, 4.4vw, 50px); }
+  .catalog-page .menu-legal { font-size: 11px; }
+  .catalog-page .menu-legal p:last-child { font-size: 10px; }
+  .catalog-page .menu-wine-link { min-height: 64px; font-size: 18px; }
+}
+
+/* Tablet vertical: índice no topo com pílulas grandes e carta a toda a largura. */
+@media (min-width: 600px) and (max-width: 999px) {
+  .catalog-page #ementa.site-width { width: calc(100% - 48px); }
+  .catalog-page .category-nav > div { justify-content: flex-start; }
+  .catalog-page .menu-sections { padding-inline: clamp(28px, 5vw, 56px); }
+}
+@media (max-width: 599px) {
+  .catalog-page .category-count { display: none; }
+  .catalog-page .dish-title-row :is(h3, h4) { font-size: 16px; }
+  .catalog-page .menu-sections { padding: 28px 20px 24px; }
+}
+
+/* Cabeçalho mais baixo: mais ecrã para a garrafeira e para a ementa. */
+:root { --site-header-height: 76px; }
+.site-header .wordmark > span { font-size: 22px; }
+.site-header .header-brand .brand-symbol { width: 24px; height: 28px; }
+.site-header .language-trigger { min-height: 40px; }
+.reservation-pill { min-height: 40px; }
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #cdb17b40;
+  border-radius: 50%;
+  color: #f3efe5;
+}
+.menu-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 50%; }
+.mobile-reservation { display: none; }
+@media (max-width: 760px) {
+  :root { --site-header-height: 64px; }
+  .site-header .wordmark > span { font-size: 20px; }
+  .site-header .header-brand .brand-symbol { width: 26px; height: 30px; }
+  .mobile-nav > a { font-size: 26px; padding-block: 18px; }
+}
+
+/* Paleta nogueira e dourado: o site inteiro no tom quente da garrafeira (sem vermelho). */
+:root {
+  --night: #120c08;
+  --night-soft: #1d140e;
+  --night-line: #d4ae6a26;
+  --gold: #d4ae6a;
+  --gold-bright: #e8cf9a;
+  --walnut: #2a1a10; /* nogueira escura para botões sobre o papel */
+  --walnut-soft: #3a2617;
+  --ivory: #f5eee0;
+  --ivory-ink: #2a1e16;
+  --ivory-muted: #75695c;
+  --text-soft: #cfc3b2;
+}
+body { background: var(--night); }
+.site-header { background: #120c08e0; }
+.site-footer { background: #0a0705; }
+.home-reserve-card {
+  background:
+    radial-gradient(ellipse at 85% 120%, #d4ae6a22, transparent 60%),
+    radial-gradient(ellipse at 0% 0%, #d4ae6a14, transparent 50%),
+    linear-gradient(135deg, #24170e, #150e09);
+}
+.cellar-story-heading, .cellar-story-copy { background: linear-gradient(135deg, #2a1a10a8, #150e0970); border-color: #d4ae6a1f; }
+.catalog-page .menu-sections { box-shadow: 0 40px 80px #0009, inset 0 0 0 1px #d4ae6a40, inset 0 0 0 10px var(--ivory), inset 0 0 0 11px #d4ae6a55; }
+.catalog-page .menu-category h2::after { background: var(--gold); }
+.catalog-page .menu-wine-link { background: var(--walnut); color: #f5eee0; }
+.catalog-page .menu-wine-link:hover { background: var(--walnut-soft); }
+.catalog-page .menu-wine-link svg { color: var(--gold-bright); }
+.catalog-page .wine-image { background: #24170e; }
+.catalog-page .filter-trigger > span { background: var(--gold); color: #1f130b; }
+.course-list a:hover { background: linear-gradient(90deg, #d4ae6a14, transparent 70%); }
+
+/* ---------- Carta de vinhos: escolher pelo mapa ---------- */
+.wine-map-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.wine-map {
+  position: sticky;
+  top: calc(var(--site-header-height) + 20px);
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--night-line);
+  background: radial-gradient(ellipse at 30% 20%, #2a1a1066, transparent 70%), #1a110bcc;
+}
+.wine-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.wine-map-head .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .16em; }
+.wine-map-focus { display: flex; gap: 10px; align-items: baseline; min-height: 24px; color: #b9ab98; font-size: 13px; text-align: right; }
+.wine-map-focus strong { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 400; color: #f5eee0; }
+.wine-map-svg { display: block; width: 100%; height: auto; max-height: calc(100dvh - var(--site-header-height) - 150px); margin: 10px auto 0; overflow: visible; }
+.wine-region path {
+  fill: #2a1d14;
+  stroke: #d4ae6a55;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition: fill .2s, stroke .2s;
+}
+.wine-region > text {
+  fill: #8f8070;
+  font-size: 7.5px;
+  letter-spacing: .02em;
+  pointer-events: none;
+  font-family: var(--font-maison), Arial, sans-serif;
+}
+.wine-region.has-wines { cursor: pointer; }
+.wine-region.has-wines path { fill: #3d2a1c; stroke: #d4ae6a99; }
+.wine-region.has-wines > text { fill: #efe3cf; }
+.wine-region.has-wines:hover path,
+.wine-region.has-wines:focus-visible path { fill: #5a3d26; stroke: var(--gold-bright); }
+.wine-region.is-selected path { fill: #b89155 !important; stroke: var(--gold-bright); stroke-width: 1.4; }
+.wine-region.is-selected > text { fill: #1f130b; }
+.wine-region.is-selected .wine-region-badge circle { fill: #1f130b; }
+.wine-region.is-selected .wine-region-badge text { fill: var(--gold-bright); }
+.wine-region, .wine-region:focus, .wine-region:focus-visible { outline: none; -webkit-tap-highlight-color: transparent; }
+.wine-region-badge circle { fill: var(--gold); }
+.wine-region-badge text { fill: #1f130b; font-size: 8px; font-weight: 700; font-family: var(--font-maison), Arial, sans-serif; }
+.wine-region .wine-map-inset { fill: #150e0980 !important; stroke: #d4ae6a33 !important; stroke-dasharray: 3 3; }
+.wine-region .wine-map-inset-label { fill: #b9ab98; font-size: 7.5px; }
+.wine-region.has-wines .wine-map-inset-label { fill: #efe3cf; }
+.wine-map-reset {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid #d4ae6a55;
+  color: var(--gold-bright);
+  font-size: 13px;
+  -webkit-tap-highlight-color: transparent;
+}
+.wine-map-reset:hover { background: #ffffff08; }
+.wine-map-layout .wine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .wine-map-layout .wine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .wine-map-layout { grid-template-columns: 1fr; }
+  .wine-map { position: static; }
+  .wine-map-svg { max-height: 62vh; }
+}
+@media (pointer: coarse) {
+  .wine-region > text { font-size: 8.5px; }
+}

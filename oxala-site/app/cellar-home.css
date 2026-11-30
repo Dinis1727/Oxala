@@ -1,0 +1,526 @@
+/* Composição imersiva inspirada na referência, com a fotografia original do Oxalá. */
+.cellar-walk {
+  max-width: 1800px;
+  padding: 24px 32px 0;
+  margin-inline: auto;
+}
+.cellar-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(580px, calc(100svh - var(--site-header-height) - 60px), 820px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1a110b;
+  box-shadow: 0 28px 70px #05030240;
+}
+.cellar-hero-image {
+  object-fit: cover;
+  object-position: center 48%;
+}
+.cellar-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, #0d0805db 0%, #0d0805a6 36%, #0d080528 75%), linear-gradient(0deg, #0d0805e0, transparent 30%, transparent 80%, #0d080550);
+}
+.cellar-hero-image { z-index: -2; }
+.cellar-intro {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+  padding: 86px 28px 108px;
+}
+.cellar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  color: #e5d4af;
+  background: #2a1a1075;
+  border: 1px solid #e0c58b35;
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  font-size: 9px;
+  letter-spacing: .14em;
+  line-height: 1.4;
+}
+.cellar-badge > span, .cellar-caption-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d4b77b;
+  flex-shrink: 0;
+}
+.cellar-intro h1 {
+  margin: 28px 0 24px;
+  color: #f8f4e9;
+  font-family: var(--font-maison), Arial, sans-serif;
+  font-size: clamp(48px, 5.2vw, 82px);
+  font-weight: 300;
+  letter-spacing: -.065em;
+  line-height: 1.06;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px #0005;
+}
+.cellar-intro h1 em {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  color: #e1c48d;
+  margin-top: 5px;
+}
+.cellar-intro-description {
+  color: #ece3d4;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 43ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+.cellar-wine-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 58px;
+  padding: 7px 7px 7px 24px;
+  margin-top: 32px;
+  border-radius: 999px;
+  background: #1a110bd9;
+  color: #f6f2e9;
+  border: 1px solid #dfc48b65;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 8px 28px #0004;
+  backdrop-filter: blur(18px);
+  font-size: 13px;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.cellar-link-icon {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5e8cf, #c4a66b);
+  color: #1f130b;
+  box-shadow: 0 0 16px #e5c38630;
+}
+.cellar-link-icon svg { height: 20px; width: 20px; transition: transform .25s; }
+.cellar-wine-link:hover {
+  transform: translateY(-3px);
+  border-color: #dfc48b;
+  box-shadow: inset 0 1px 0 #ffffff18, 0 12px 32px #0005, 0 0 24px #dfc48b18;
+}
+.cellar-wine-link:hover svg { transform: rotate(45deg); }
+.cellar-wine-link:focus-visible { outline-color: #fff1cf; }
+.cellar-visual-bottom {
+  position: absolute;
+  inset: auto 32px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #ece3d4;
+}
+.cellar-photo-caption { display: flex; align-items: center; gap: 10px; font-size: 11px; }
+.cellar-location { display: flex; align-items: center; gap: 12px; font-size: 8px; letter-spacing: .14em; color: #d4c7ac; }
+.cellar-location > span { opacity: .4; }
+.cellar-story {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 64px 32px 72px;
+  background: transparent;
+}
+.cellar-story-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: stretch;
+  gap: 20px;
+  padding: 0;
+}
+.cellar-story-heading, .cellar-story-copy {
+  border: 1px solid #cbb07b15;
+  border-radius: 24px;
+  padding: clamp(28px, 3.3vw, 52px);
+  background: linear-gradient(135deg, #2e1d1270, #1a110b45);
+}
+.cellar-story-heading { position: relative; overflow: hidden; }
+.cellar-story-heading::after { content: ""; position: absolute; pointer-events: none; bottom: -130px; right: -50px; width: 300px; height: 250px; background: radial-gradient(ellipse, #a58c4930, transparent 65%); }
+.cellar-story .eyebrow { color: #b9ab98; font-size: 9px; letter-spacing: .1em; }
+.cellar-story .eyebrow > span { color: var(--gold); margin-right: 10px; }
+.cellar-story h2 {
+  font-family: var(--font-maison), Arial, sans-serif;
+  font-size: clamp(30px, 3.1vw, 46px);
+  line-height: 1.13;
+  font-weight: 300;
+  letter-spacing: -.05em;
+  margin-top: 28px;
+}
+.cellar-story h2 em { display: block; font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: #d3b984; margin-top: 6px; }
+.cellar-story-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.cellar-story-symbol { font-size: 32px; line-height: 1; color: #cfb37e; }
+.cellar-story-copy p { max-width: 43ch; color: #cdbfae; font-size: 15px; line-height: 1.85; }
+@media (prefers-reduced-motion: no-preference) {
+  .cellar-intro { animation: cellar-intro-appear .85s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes cellar-intro-appear { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (max-width: 1000px) {
+  .cellar-intro h1 { font-size: 60px; }
+  .cellar-visual { min-height: 640px; }
+}
+@media (max-width: 760px) {
+  .cellar-walk { padding: 16px 16px 0; }
+  .cellar-visual { min-height: min(740px, calc(100svh - var(--site-header-height) - 32px)); border-radius: 22px; }
+  .cellar-intro { padding: 70px 20px 92px; }
+  .cellar-badge { font-size: 7px; letter-spacing: .1em; padding: 8px 11px; }
+  .cellar-intro h1 { font-size: clamp(34px, 9.4vw, 58px); margin-block: 25px 22px; line-height: 1.08; }
+  .cellar-intro h1 em { margin-top: 10px; }
+  .cellar-intro-description { font-size: 13px; max-width: 32ch; }
+  .cellar-wine-link { margin-top: 28px; min-height: 54px; padding-left: 20px; gap: 20px; font-size: 12px; }
+  .cellar-link-icon { height: 38px; width: 38px; }
+  .cellar-visual-bottom { inset: auto 22px 22px; }
+  .cellar-photo-caption { font-size: 10px; }
+  .cellar-location { display: none; }
+  .cellar-hero-image { object-position: 50% center; }
+  .cellar-visual::after { background: radial-gradient(ellipse at 50% 44%, #0d0805d9, #0d0805a6 50%, #0d080545), linear-gradient(0deg,#0d0805cc,transparent 35%); }
+  .cellar-story { padding: 28px 16px 40px; }
+  .cellar-story-inner { grid-template-columns: 1fr; gap: 14px; }
+  .cellar-story-heading, .cellar-story-copy { padding: 28px 24px; border-radius: 20px; }
+  .cellar-story h2 { font-size: clamp(30px, 8vw, 42px); margin-top: 22px; }
+  .cellar-story-copy p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cellar-wine-link, .cellar-link-icon svg { transition: none; }
+}
+/* Garrafeira 3D: a fotografia fica como alternativa sem WebGL ou com movimento reduzido. */
+.cellar-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.cellar-walk.is-ready .cellar-canvas { opacity: 1; }
+.cellar-walk.is-ready .cellar-hero-image { opacity: 0; transition: opacity 1.1s ease; }
+/* Percurso longo para o scroll avançar devagar pelo túnel. */
+.cellar-walk.is-3d { height: 760vh; --walk: 0; }
+.cellar-walk.is-3d .cellar-walk-sticky {
+  position: sticky;
+  top: calc(var(--site-header-height) + 24px);
+}
+.cellar-walk.is-3d .cellar-visual {
+  min-height: 0;
+  height: calc(100svh - var(--site-header-height) - 48px);
+}
+.cellar-walk.is-3d .cellar-visual::after { opacity: clamp(.18, calc(1 - var(--walk) * 4), 1); }
+.cellar-walk.is-3d .cellar-intro > * {
+  opacity: clamp(0, calc(1 - var(--walk) * 7), 1);
+  translate: 0 calc(var(--walk) * -260px);
+}
+.cellar-outro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  opacity: clamp(0, calc((var(--walk) - .8) * 6), 1);
+  translate: 0 calc((1 - var(--walk)) * 60px);
+  pointer-events: none;
+}
+.cellar-walk[data-phase="end"] .cellar-outro { pointer-events: auto; }
+.cellar-outro::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #0d0805cc 0%, #0d080580 45%, transparent 72%);
+}
+.cellar-outro h2 {
+  color: #f8f4e9;
+  font-family: var(--font-maison), Arial, sans-serif;
+  font-size: clamp(36px, 4.4vw, 68px);
+  font-weight: 300;
+  letter-spacing: -.06em;
+  line-height: 1.08;
+  text-shadow: 0 2px 24px #0008;
+}
+.cellar-outro h2 em {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  color: #e1c48d;
+}
+.cellar-outro p { color: #ece3d4; font-size: 15px; line-height: 1.8; max-width: 40ch; }
+.cellar-outro .cellar-wine-link { margin-top: 8px; }
+.cellar-walk-meter {
+  position: relative;
+  width: clamp(90px, 14vw, 180px);
+  height: 2px;
+  border-radius: 2px;
+  background: #ece3d42e;
+  overflow: hidden;
+}
+.cellar-walk-meter > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c4a66b, #f5e8cf);
+  transform-origin: left;
+  transform: scaleX(var(--walk));
+}
+@media (max-width: 760px) {
+  .cellar-walk.is-3d { height: 600vh; }
+  .cellar-walk.is-3d .cellar-walk-sticky { top: calc(var(--site-header-height) + 16px); }
+  .cellar-walk.is-3d .cellar-visual { height: calc(100svh - var(--site-header-height) - 32px); }
+  .cellar-outro p { font-size: 13px; max-width: 30ch; }
+  .cellar-walk-meter { display: none; }
+}
+
+/* Carta de vinhos: alternar entre grelha e garrafeira 3D. */
+.wine-view-toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf8;
+}
+.wine-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: background .2s, color .2s;
+}
+.wine-view-toggle button svg { width: 16px; height: 16px; }
+.wine-view-toggle button[aria-pressed="true"] { background: var(--espresso); color: #f6f2e9; }
+.wine-view-toggle button:not([aria-pressed="true"]):hover { color: var(--ink); background: #0000000a; }
+
+.cellar-explorer {
+  position: relative;
+  isolation: isolate;
+  height: clamp(520px, calc(100svh - var(--site-header-height) - 120px), 820px);
+  margin-bottom: 64px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0d0906;
+  box-shadow: 0 28px 70px #05030240;
+}
+.cellar-explorer:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.cellar-explorer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+.cellar-explorer-status,
+.cellar-explorer-hint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  color: #e5d4af;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.cellar-explorer-status { top: 50%; }
+.cellar-explorer-hint {
+  top: 22px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #2a1a1075;
+  border: 1px solid #e0c58b35;
+  backdrop-filter: blur(16px);
+  white-space: nowrap;
+}
+.cellar-explorer-hud {
+  position: absolute;
+  inset: auto 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.cellar-explorer-card {
+  width: min(440px, 100%);
+  padding: 20px 24px;
+  border-radius: 22px;
+  color: #f6f2e9;
+  background: #1a110bc7;
+  border: 1px solid #dfc48b45;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 12px 40px #0006;
+  backdrop-filter: blur(18px);
+}
+.cellar-explorer-card .eyebrow { display: flex; justify-content: space-between; gap: 12px; color: #d4b77b; font-size: 9px; letter-spacing: .14em; }
+.cellar-explorer-card .eyebrow span { color: #b9ab98; }
+.cellar-explorer-card h2 { margin-top: 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
+.cellar-explorer-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: #cdbfae; font-size: 13px; }
+.cellar-explorer-meta strong { color: #f6f2e9; font-weight: 400; }
+.cellar-explorer-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5e8cf, #c4a66b);
+  color: #1f130b;
+  font-size: 12px;
+  transition: transform .2s;
+}
+.cellar-explorer-open:hover { transform: translateY(-2px); }
+.cellar-explorer-nav {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #f6f2e9;
+  background: #1a110bc7;
+  border: 1px solid #dfc48b45;
+  backdrop-filter: blur(18px);
+  transition: border-color .2s, transform .2s;
+}
+.cellar-explorer-nav svg { width: 22px; height: 22px; }
+.cellar-explorer-nav:hover { border-color: #dfc48b; transform: scale(1.05); }
+@media (max-width: 760px) {
+  .wine-view-toggle button span { display: none; }
+  .wine-view-toggle button { padding: 0 13px; }
+  .cellar-explorer { height: calc(100svh - var(--site-header-height) - 40px); border-radius: 20px; margin-bottom: 32px; }
+  .cellar-explorer-hint { top: 14px; font-size: 10px; }
+  .cellar-explorer-hud { inset: auto 12px 12px; gap: 8px; }
+  .cellar-explorer-card { padding: 16px 18px; }
+  .cellar-explorer-nav { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cellar-explorer-open, .cellar-explorer-nav, .wine-view-toggle button { transition: none; }
+}
+
+/* Boas-vindas: pouco texto, a garrafeira fala por si. */
+.cellar-welcome {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: 24px;
+  text-align: center;
+}
+.cellar-walk.is-3d .cellar-welcome { pointer-events: none; }
+.cellar-walk.is-3d .cellar-welcome {
+  opacity: clamp(0, calc(1 - var(--walk) * 16), 1);
+  translate: 0 calc(var(--walk) * -220px);
+}
+.cellar-welcome-label {
+  color: #e5d4af;
+  font-size: 10px;
+  letter-spacing: .32em;
+}
+.cellar-welcome h1 {
+  color: #f8f4e9;
+  font-family: var(--font-maison), Arial, sans-serif;
+  font-size: clamp(54px, 7.4vw, 118px);
+  font-weight: 300;
+  letter-spacing: -.065em;
+  line-height: .98;
+  text-shadow: 0 4px 40px #000a;
+}
+.cellar-welcome h1 > span,
+.cellar-welcome h1 > em { display: block; }
+.cellar-welcome h1 > em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  color: #e6cf9e;
+}
+.cellar-welcome-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: #ece3d4;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.cellar-welcome-cue svg { width: 16px; height: 16px; color: #e6cf9e; }
+@media (prefers-reduced-motion: no-preference) {
+  .cellar-welcome-label, .cellar-welcome h1 > span, .cellar-welcome h1 > em, .cellar-welcome-cue, .cellar-welcome .pill-link {
+    animation: welcome-rise 1.1s cubic-bezier(.2, .7, .3, 1) both;
+  }
+  .cellar-welcome h1 > span { animation-delay: .15s; }
+  .cellar-welcome h1 > em { animation-delay: .35s; }
+  .cellar-welcome-cue, .cellar-welcome .pill-link { animation-delay: .7s; }
+  .cellar-welcome-cue svg { animation: welcome-bob 2s ease-in-out 1.8s infinite; }
+  @keyframes welcome-rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes welcome-bob { 50% { transform: translateY(6px); } }
+}
+
+/* Ficha rápida da garrafa escolhida no túnel. */
+.cellar-pick-card {
+  position: absolute;
+  z-index: 3;
+  right: 28px;
+  bottom: 70px;
+  width: min(340px, calc(100% - 40px));
+  padding: 22px 24px 20px;
+  border-radius: 22px;
+  color: #f6f2e9;
+  background: #1a110be0;
+  border: 1px solid #dfc48b55;
+  box-shadow: 0 18px 50px #0008;
+  backdrop-filter: blur(18px);
+}
+.cellar-pick-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ece3d4;
+  background: #ffffff0d;
+}
+.cellar-pick-close svg { width: 16px; height: 16px; }
+.cellar-pick-eyebrow { color: #d4b77b; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; padding-right: 40px; }
+.cellar-pick-card h2 { margin-top: 8px; font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.15; font-weight: 400; }
+.cellar-pick-meta { display: flex; justify-content: space-between; margin-top: 8px; color: #cdbfae; font-size: 13px; }
+.cellar-pick-meta strong { color: #e6cf9e; font-weight: 400; }
+.cellar-pick-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #e6cf9e; font-size: 12px; }
+.cellar-pick-link svg { width: 15px; height: 15px; }
+@media (max-width: 760px) {
+  .cellar-pick-card { right: 50%; translate: 50% 0; bottom: 56px; }
+  .cellar-welcome-label { font-size: 9px; letter-spacing: .24em; }
+}
+
+/* Imersão total: a garrafeira ocupa o ecrã inteiro, sem moldura escura à volta. */
+.cellar-walk.is-3d { max-width: none; padding: 0; }
+.cellar-walk.is-3d .cellar-walk-sticky { top: var(--site-header-height); }
+.cellar-walk.is-3d .cellar-visual {
+  height: calc(100svh - var(--site-header-height));
+  border-radius: 0;
+  box-shadow: none;
+}
+.cellar-walk.is-3d .cellar-visual::after {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, transparent 40%, #0d080599 100%),
+    linear-gradient(0deg, #0d0805aa, transparent 22%);
+  opacity: 1;
+}
+.cellar-walk.is-3d .cellar-welcome h1 { text-shadow: 0 2px 30px #000c, 0 0 80px #0008; }
+@media (max-width: 760px) {
+  .cellar-walk.is-3d .cellar-walk-sticky { top: var(--site-header-height); }
+  .cellar-walk.is-3d .cellar-visual { height: calc(100svh - var(--site-header-height)); }
+}

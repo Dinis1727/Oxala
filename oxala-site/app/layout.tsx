@@ -1,4 +1,7 @@
 import "./globals.css";
+import "./identity.css";
+import "./cellar-home.css";
+import "./refine.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -42,7 +45,8 @@ const bigCaslon = localFont({
 
 export const metadata = {
   title: "Restaurante Oxalá",
-  description: "Ementa e Carta de Vinhos - Restaurante Oxalá",
+  description:
+    "Descubra o Restaurante Oxalá, em Ovar. Consulte a ementa e a carta de vinhos em português, inglês, francês e espanhol, e encontre os contactos para reservar a sua mesa.",
 };
 
 export default async function RootLayout({

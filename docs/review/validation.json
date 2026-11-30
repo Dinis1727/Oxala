@@ -1,0 +1,216 @@
+[
+    {
+        "site":  "oxala",
+        "route":  "/",
+        "width":  320,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  320,
+                         "scroll":  320,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/ementa",
+        "width":  320,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  320,
+                         "scroll":  320,
+                         "offenders":  [
+                                           "A."
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/vinhos",
+        "width":  320,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  320,
+                         "scroll":  320,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/",
+        "width":  390,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  390,
+                         "scroll":  390,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/ementa",
+        "width":  390,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  390,
+                         "scroll":  390,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/vinhos",
+        "width":  390,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  390,
+                         "scroll":  390,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/",
+        "width":  768,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  768,
+                         "scroll":  768,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/ementa",
+        "width":  768,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  768,
+                         "scroll":  768,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/vinhos",
+        "width":  768,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  768,
+                         "scroll":  768,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/",
+        "width":  1440,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  1440,
+                         "scroll":  1440,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ],
+        "accessibility":  [
+
+                          ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/ementa",
+        "width":  1440,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  1440,
+                         "scroll":  1440,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ],
+        "accessibility":  [
+
+                          ]
+    },
+    {
+        "site":  "oxala",
+        "route":  "/vinhos",
+        "width":  1440,
+        "status":  200,
+        "overflow":  {
+                         "viewport":  1440,
+                         "scroll":  1440,
+                         "offenders":  [
+
+                                       ]
+                     },
+        "broken":  [
+
+                   ],
+        "accessibility":  [
+
+                          ]
+    },
+    {
+        "site":  "oxala",
+        "interaction":  "mobile-menu",
+        "opened":  "true",
+        "closed":  "false",
+        "focusRestored":  true
+    },
+    {
+        "site":  "oxala",
+        "runtimeErrors":  [
+
+                          ]
+    }
+]

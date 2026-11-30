@@ -6,14 +6,7 @@ import { LuArrowUpRight } from "react-icons/lu";
 import MenuCard from "@/components/MenuCard";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Categoria } from "@/types/menu";
-
-const slugify = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+import { slugify } from "@/lib/slug";
 
 export default function MenuContent({
   categorias,
@@ -60,13 +53,16 @@ export default function MenuContent({
         : [element];
       return [{ anchor: cat.anchor, element, contentEnd }];
     });
+    // Em tablet horizontal e desktop o índice fica ao lado da carta, não por cima.
+    const isSideNav = () =>
+      nav.getBoundingClientRect().width < menu.getBoundingClientRect().width * 0.5;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const readingTop = Math.max(
-        header?.getBoundingClientRect().bottom ?? 0,
-        nav.getBoundingClientRect().bottom,
-      );
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const readingTop = isSideNav()
+        ? headerBottom + 32
+        : Math.max(headerBottom, nav.getBoundingClientRect().bottom);
       let current = sections[0]?.anchor || "";
       for (const section of sections) {
         const top = section.element.getBoundingClientRect().top;
@@ -91,8 +87,8 @@ export default function MenuContent({
     const measure = () => {
       const offset =
         (header?.getBoundingClientRect().height ?? 0) +
-        nav.getBoundingClientRect().height +
-        20;
+        (isSideNav() ? 0 : nav.getBoundingClientRect().height) +
+        24;
       menu.style.setProperty("--menu-scroll-offset", `${offset}px`);
       scheduleUpdate();
     };
@@ -162,7 +158,11 @@ export default function MenuContent({
                 href={`#${cat.anchor}`}
                 aria-current={active === cat.anchor ? "location" : undefined}
               >
-                {cat.nome}
+                <span>{cat.nome}</span>
+                <span className="category-count" aria-hidden="true">
+                  {(cat.pratosSemSubcategoria || []).length +
+                    (cat.subcategorias || []).reduce((sum, sub) => sum + (sub.pratos?.length || 0), 0)}
+                </span>
               </a>
             ))}
           </div>

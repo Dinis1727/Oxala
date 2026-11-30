@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LuArrowUpRight, LuMenu, LuX } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designCopy } from "@/lib/design-copy";
 import LanguageSelector from "@/components/LanguageSelector";
@@ -60,7 +60,6 @@ export default function Header() {
           <SeahorseMark />
           <span className="wordmark" aria-hidden="true">
             <span>OXALÁ</span>
-            <small>RESTAURANTE · OVAR</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label={t.header.menuToggle}>
@@ -76,7 +75,7 @@ export default function Header() {
         </nav>
         <div className="header-actions">
           <LanguageSelector />
-          <a href={restaurant.phones[0].href} className="reservation-link">
+          <a href={restaurant.phones[0].href} className="reservation-pill">
             {t.home.reservationsTitle}
             <LuArrowUpRight aria-hidden />
           </a>
@@ -89,7 +88,8 @@ export default function Header() {
             aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
           >
-            {open ? <LuX aria-hidden /> : <LuMenu aria-hidden />}
+            <span className="menu-line" aria-hidden />
+            <span className="menu-line" aria-hidden />
           </button>
         </div>
       </div>
@@ -110,9 +110,6 @@ export default function Header() {
             <LuArrowUpRight aria-hidden />
           </Link>
         ))}
-        <a href={restaurant.phones[0].href} className="mobile-reservation">
-          {t.home.reservationsTitle} · {restaurant.phones[0].label}
-        </a>
       </nav>
     </header>
   );

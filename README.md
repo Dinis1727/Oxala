@@ -17,3 +17,7 @@ Formal digital menu initiative for Restaurante Oxalá (Ovar). The project delive
 2. `pnpm install`
 3. `pnpm dev` and open http://localhost:3333 to manage content
 4. Optional Studio deploy: `pnpm deploy`
+
+## Design review
+
+See [DESIGN.md](DESIGN.md) for the retained visual direction and [REVIEW.md](REVIEW.md) for the latest refinements, checks, screenshots and local preview commands. Production has not been deployed.
